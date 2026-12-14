@@ -34,7 +34,7 @@ function report(name, ok, extra) {
 }
 
 console.log('\n=== 首页 ===');
-report('统计数字已填充', doc.getElementById('m5').textContent === '360', 'm5=' + doc.getElementById('m5').textContent);
+report('统计数字已填充', doc.getElementById('m5').textContent === '377', 'm5=' + doc.getElementById('m5').textContent);
 report('地域卡片 7 个', q('.region-card').length === 7, q('.region-card').length + ' 个');
 report('类型 chip 已渲染', q('.chip[data-type]').length > 15, q('.chip[data-type]').length + ' 个');
 report('侧栏省份 32 个', q('.nav-item[data-prov]').length === 32, q('.nav-item[data-prov]').length + ' 个');
@@ -44,10 +44,10 @@ console.log('\n=== 切换到「按类型」 ===');
 doc.querySelector('.tab[data-view="type"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
 report('类型导航已渲染', q('.nav-item[data-type]').length > 15, q('.nav-item[data-type]').length + ' 个');
 
-console.log('\n=== 点击某省（江苏省 26 家 5A）===');
+console.log('\n=== 点击某省（江苏省 27 家 5A）===');
 doc.querySelector('.tab[data-view="region"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
 doc.querySelector('.nav-item[data-prov="10"]').dispatchEvent(new win.MouseEvent('click', { bubbles: true }));
-report('5A 卡片 26 张', q('.card[data-spot]').length === 26, q('.card[data-spot]').length + ' 张');
+report('5A 卡片 27 张', q('.card[data-spot]').length === 27, q('.card[data-spot]').length + ' 张');
 report('4A 表格已渲染', q('.tbl-wrap table tbody tr').length > 200, q('.tbl-wrap table tbody tr').length + ' 行');
 report('面包屑正确', doc.getElementById('crumb').textContent.includes('江苏省'));
 
